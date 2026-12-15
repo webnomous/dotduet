@@ -1,0 +1,25 @@
+{
+  "runs": 525,
+  "frames": 1591,
+  "samples": 76368,
+  "seed": 20261215,
+  "batches_per_divider": 64,
+  "unsnapped_periods": [
+    255,
+    256,
+    257
+  ],
+  "biosim": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+  "image_bytes": [
+    160,
+    424,
+    444,
+    292
+  ],
+  "sha256": [
+    "f5c21d1c836fd3597c3a2f6745bebdbbb153678d660df7ea2ac297872d26fb0f",
+    "190ecfc866bb5ab6a74cf66a1ef3e6d15f96292f6312cb3dcb67426ba5e9ec86",
+    "190d31567c9dd294650aeea50406d7c774a9fc2b39cf96e17efe8dc2faa08c6e",
+    "9a42173660afc6e3abab019951a743d110dd5c4da02b988cb333f00cb843c134"
+  ]
+}

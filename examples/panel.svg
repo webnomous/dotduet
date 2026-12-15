@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 524" width="1040" height="524">
+<title>Two rows, one latch. Only the first digit differs.</title>
+<desc>Captured GPIO trace comparing 131.75 to 431.75 on the BIO simulator.</desc>
+<rect x="0" y="0" width="1040" height="524" rx="16" fill="#f6f5ef"/>
+<rect x="0" y="0" width="1040" height="346" rx="16" fill="#103531"/>
+<text x="34" y="39" text-anchor="start" font-size="17" font-family="monospace" fill="#a1edd0">DOTDUET     /     DABAO BIO</text>
+<text x="1002" y="39" text-anchor="end" font-size="16" font-family="monospace" fill="#a1edd0">SIMULATOR CAPTURE    01</text>
+<rect x="32" y="59" width="974" height="1" rx="0" fill="#41635d"/>
+<text x="35" y="102" text-anchor="start" font-size="16" font-family="monospace" fill="#c3dcd5">REFERENCE</text>
+<text x="32" y="154" text-anchor="start" font-size="47" font-family="monospace" fill="#ffffff">131.75</text>
+<rect x="227" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="258" cy="95" r="7" fill="#38605a"/>
+<circle cx="258" cy="115" r="7" fill="#38605a"/>
+<circle cx="258" cy="135" r="7" fill="#38605a"/>
+<circle cx="279" cy="95" r="7" fill="#38605a"/>
+<circle cx="279" cy="115" r="7" fill="#38605a"/>
+<circle cx="279" cy="135" r="7" fill="#38605a"/>
+<text x="268" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0"> </text>
+<rect x="325" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="356" cy="95" r="7" fill="#38605a"/>
+<circle cx="356" cy="115" r="7" fill="#38605a"/>
+<circle cx="356" cy="135" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="135" r="7" fill="#a1edd0"/>
+<text x="366" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">#</text>
+<rect x="423" y="78" width="83" height="97" rx="10" fill="#384e45"/>
+<circle cx="454" cy="95" r="7" fill="#ffc078"/>
+<circle cx="454" cy="115" r="7" fill="#38605a"/>
+<circle cx="454" cy="135" r="7" fill="#38605a"/>
+<circle cx="475" cy="95" r="7" fill="#38605a"/>
+<circle cx="475" cy="115" r="7" fill="#38605a"/>
+<circle cx="475" cy="135" r="7" fill="#38605a"/>
+<text x="464" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#ffc078">1</text>
+<rect x="521" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="552" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="552" cy="115" r="7" fill="#38605a"/>
+<circle cx="552" cy="135" r="7" fill="#38605a"/>
+<circle cx="573" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="573" cy="115" r="7" fill="#38605a"/>
+<circle cx="573" cy="135" r="7" fill="#38605a"/>
+<text x="562" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">3</text>
+<rect x="619" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="650" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="650" cy="115" r="7" fill="#38605a"/>
+<circle cx="650" cy="135" r="7" fill="#38605a"/>
+<circle cx="671" cy="95" r="7" fill="#38605a"/>
+<circle cx="671" cy="115" r="7" fill="#38605a"/>
+<circle cx="671" cy="135" r="7" fill="#38605a"/>
+<text x="660" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">1</text>
+<rect x="717" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="748" cy="95" r="7" fill="#38605a"/>
+<circle cx="748" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="748" cy="135" r="7" fill="#38605a"/>
+<circle cx="769" cy="95" r="7" fill="#38605a"/>
+<circle cx="769" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="769" cy="135" r="7" fill="#a1edd0"/>
+<text x="758" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">.</text>
+<rect x="815" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="846" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="846" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="846" cy="135" r="7" fill="#38605a"/>
+<circle cx="867" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="867" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="867" cy="135" r="7" fill="#38605a"/>
+<text x="856" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">7</text>
+<rect x="913" y="78" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="944" cy="95" r="7" fill="#a1edd0"/>
+<circle cx="944" cy="115" r="7" fill="#38605a"/>
+<circle cx="944" cy="135" r="7" fill="#38605a"/>
+<circle cx="965" cy="95" r="7" fill="#38605a"/>
+<circle cx="965" cy="115" r="7" fill="#a1edd0"/>
+<circle cx="965" cy="135" r="7" fill="#38605a"/>
+<text x="954" y="163" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">5</text>
+<text x="35" y="216" text-anchor="start" font-size="16" font-family="monospace" fill="#c3dcd5">CANDIDATE</text>
+<text x="32" y="268" text-anchor="start" font-size="47" font-family="monospace" fill="#ffffff">431.75</text>
+<rect x="227" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="258" cy="209" r="7" fill="#38605a"/>
+<circle cx="258" cy="229" r="7" fill="#38605a"/>
+<circle cx="258" cy="249" r="7" fill="#38605a"/>
+<circle cx="279" cy="209" r="7" fill="#38605a"/>
+<circle cx="279" cy="229" r="7" fill="#38605a"/>
+<circle cx="279" cy="249" r="7" fill="#38605a"/>
+<text x="268" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0"> </text>
+<rect x="235" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="325" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="356" cy="209" r="7" fill="#38605a"/>
+<circle cx="356" cy="229" r="7" fill="#38605a"/>
+<circle cx="356" cy="249" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="377" cy="249" r="7" fill="#a1edd0"/>
+<text x="366" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">#</text>
+<rect x="333" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="423" y="192" width="83" height="97" rx="10" fill="#384e45"/>
+<circle cx="454" cy="209" r="7" fill="#ffc078"/>
+<circle cx="454" cy="229" r="7" fill="#38605a"/>
+<circle cx="454" cy="249" r="7" fill="#38605a"/>
+<circle cx="475" cy="209" r="7" fill="#ffc078"/>
+<circle cx="475" cy="229" r="7" fill="#ffc078"/>
+<circle cx="475" cy="249" r="7" fill="#38605a"/>
+<text x="464" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#ffc078">4</text>
+<rect x="431" y="310" width="67" height="5" rx="2" fill="#ffc078"/>
+<rect x="521" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="552" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="552" cy="229" r="7" fill="#38605a"/>
+<circle cx="552" cy="249" r="7" fill="#38605a"/>
+<circle cx="573" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="573" cy="229" r="7" fill="#38605a"/>
+<circle cx="573" cy="249" r="7" fill="#38605a"/>
+<text x="562" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">3</text>
+<rect x="529" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="619" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="650" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="650" cy="229" r="7" fill="#38605a"/>
+<circle cx="650" cy="249" r="7" fill="#38605a"/>
+<circle cx="671" cy="209" r="7" fill="#38605a"/>
+<circle cx="671" cy="229" r="7" fill="#38605a"/>
+<circle cx="671" cy="249" r="7" fill="#38605a"/>
+<text x="660" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">1</text>
+<rect x="627" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="717" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="748" cy="209" r="7" fill="#38605a"/>
+<circle cx="748" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="748" cy="249" r="7" fill="#38605a"/>
+<circle cx="769" cy="209" r="7" fill="#38605a"/>
+<circle cx="769" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="769" cy="249" r="7" fill="#a1edd0"/>
+<text x="758" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">.</text>
+<rect x="725" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="815" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="846" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="846" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="846" cy="249" r="7" fill="#38605a"/>
+<circle cx="867" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="867" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="867" cy="249" r="7" fill="#38605a"/>
+<text x="856" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">7</text>
+<rect x="823" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<rect x="913" y="192" width="83" height="97" rx="10" fill="#19453f"/>
+<circle cx="944" cy="209" r="7" fill="#a1edd0"/>
+<circle cx="944" cy="229" r="7" fill="#38605a"/>
+<circle cx="944" cy="249" r="7" fill="#38605a"/>
+<circle cx="965" cy="209" r="7" fill="#38605a"/>
+<circle cx="965" cy="229" r="7" fill="#a1edd0"/>
+<circle cx="965" cy="249" r="7" fill="#38605a"/>
+<text x="954" y="277" text-anchor="middle" font-size="18" font-family="monospace" fill="#a1edd0">5</text>
+<rect x="921" y="310" width="67" height="5" rx="2" fill="#42605b"/>
+<text x="35" y="320" text-anchor="start" font-size="16" font-family="monospace" fill="#c3dcd5">CHANGE RAIL</text>
+<text x="34" y="392" text-anchor="start" font-size="17" font-family="monospace" fill="#103531">Clock</text>
+<path d="M142 392 H207.87 V370 H215.83 V392 H223.79 V370 H231.75 V392 H239.71 V370 H247.67 V392 H255.64 V370 H263.60 V392 H271.56 V370 H279.52 V392 H287.48 V370 H295.44 V392 H303.40 V370 H311.36 V392 H319.33 V370 H327.29 V392 H335.25 V370 H343.21 V392 H351.17 V370 H359.13 V392 H367.09 V370 H375.06 V392 H383.02 V370 H390.98 V392 H398.94 V370 H406.90 V392 H414.86 V370 H422.82 V392 H430.78 V370 H438.75 V392 H446.71 V370 H454.67 V392 H462.63 V370 H470.59 V392 H478.55 V370 H486.51 V392 H494.48 V370 H502.44 V392 H510.40 V370 H518.36 V392 H526.32 V370 H534.28 V392 H542.24 V370 H550.20 V392 H558.17 V370 H566.13 V392 H574.09 V370 H582.05 V392 H590.01 V370 H597.97 V392 H605.93 V370 H613.90 V392 H621.86 V370 H629.82 V392 H637.78 V370 H645.74 V392 H653.70 V370 H661.66 V392 H669.62 V370 H677.59 V392 H685.55 V370 H693.51 V392 H701.47 V370 H709.43 V392 H717.39 V370 H725.35 V392 H733.31 V370 H741.28 V392 H749.24 V370 H757.20 V392 H765.16 V370 H773.12 V392 H781.08 V370 H789.04 V392 H797.01 V370 H804.97 V392 H812.93 V370 H820.89 V392 H828.85 V370 H836.81 V392 H844.77 V370 H852.73 V392 H860.70 V370 H868.66 V392 H876.62 V370 H884.58 V392 H892.54 V370 H900.50 V392 H908.46 V370 H916.43 V392 H924.39 V370 H932.35 V392 H940.31 V370 H948.27 V392 H956.23 V370 H964.19 V392 H1004" fill="none" stroke="#0c675d" stroke-width="2.2"/>
+<text x="34" y="434" text-anchor="start" font-size="17" font-family="monospace" fill="#103531">Change</text>
+<path d="M142 434 H390.98 V412 H486.51 V434 H1004" fill="none" stroke="#9c431e" stroke-width="2.2"/>
+<text x="34" y="476" text-anchor="start" font-size="17" font-family="monospace" fill="#103531">Latch</text>
+<path d="M142 476 H972.15 V454 H980.12 V476 H1004" fill="none" stroke="#9c431e" stroke-width="2.2"/>
+<text x="142" y="508" text-anchor="start" font-size="15" font-family="monospace" fill="#45605a">48 rising edges</text>
+<text x="1004" y="508" text-anchor="end" font-size="15" font-family="monospace" fill="#45605a">Latch at cycle 13,347</text>
+</svg>

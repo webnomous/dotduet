@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DotDuet • Replay a two-row Braille panel</title>
+<style>
+:root{color-scheme:light;--ink:#122e2d;--paper:#f4f3ec;--deep:#0b3331;--line:#c8d0c8;--rust:#9a351a;--sun:#ffc277;--mint:#a3edd4;--sub:#455f5a;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1090px;margin:auto;padding:28px 4vw 44px}
+header,.bar,.spread,.ctrl,.headline,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font-size:21px;font-weight:780;display:flex;gap:9px;align-items:center;letter-spacing:-.5px}
+.mark{display:grid;grid-template-columns:repeat(3,6px);gap:3px;transform:rotate(-12deg)}
+.mark b{height:6px;background:var(--deep);border-radius:100%}
+.mark b:nth-child(3n+1){background:#d2562b}
+.label,header small,h2,.count,.caption{font:650 11.5px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+header small,.label,.caption{color:var(--sub)}
+section{margin-top:26px}
+h1{font:500 clamp(32px,4.3vw,56px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:6px 0 7px}
+h2{margin:0}
+p{margin:0}
+#note{max-width:720px;color:var(--sub);font-size:16px;min-height:3em}
+select,button,input{font:inherit;accent-color:var(--deep)}
+button,select{border:1px solid #93a6a1;background:transparent;color:var(--deep);padding:9px 14px;border-radius:7px;min-height:42px;cursor:pointer;font-weight:600}
+select{max-width:100%;font-size:15px;background:#fafaf6}
+button:hover,select:hover{background:#e2e8e0}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad4920;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--deep);color:white;border-color:var(--deep);min-width:94px}
+button.primary:hover{background:#21564f}
+.headline{align-items:flex-end}
+.headline label{display:grid;gap:5px;margin:0 0 9px}
+.board{background:var(--deep);color:#fcf9ef;border-radius:15px;padding:20px clamp(12px,3vw,32px);margin-top:18px}
+.board .bar{border-bottom:1px solid #42625e;padding-bottom:13px;color:#d9eee6}
+#status{font-size:13px;font-weight:600;color:var(--mint)}
+#status.warn{color:var(--sun)}
+.panel{display:grid;grid-template-columns:22% repeat(8, minmax(0,1fr));gap:clamp(3px,1vw,13px);align-items:center;text-align:center;margin:14px 0}
+.badge{min-width:0;text-align:left;color:#c3dcd5;font:580 clamp(11px,1.3vw,14px)/1.3 var(--mono)}
+.badge strong{display:block;font:550 clamp(19px,3.6vw,38px)/1.3 var(--mono);letter-spacing:-.05em;color:white}
+.cell{border-radius:9px;padding:10px 0 5px;background:#17423f;border:1px solid transparent}
+.cell.different{border-color:#cd9562;background:#30453d;color:var(--sun)}
+.pips{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:clamp(3px,.45vw,6px);width:min(62%,40px);margin:auto}
+.pips i{aspect-ratio:1;border-radius:100%;background:#345954;box-shadow:inset 0 2px 3px #0726223d}
+.pips .on{background:var(--mint);box-shadow:inset 0 2px 3px #ffffff75,0 2px 0 #0b2827}
+.different .on{background:var(--sun)}
+.cell span{display:block;font:600 clamp(14px,2vw,18px)/1 var(--mono);margin:9px 0 2px}
+.rail{height:5px;background:#365d57;border-radius:4px;margin:0 15%}
+.rail.active{background:var(--sun)}
+#explain{border-top:1px solid #42625e;padding-top:14px;font-size:14px;color:#e3ece5}
+#explain strong{color:var(--sun)}
+.ctrl{margin:17px 0 14px;flex-wrap:nowrap}
+#seek{flex:1;min-width:44px;cursor:ew-resize;margin:0;height:34px}
+#time{min-width:103px;text-align:right;font:600 13px var(--mono);white-space:nowrap}
+nav{justify-content:start;gap:7px}
+nav button{font-size:13px;min-height:36px;padding:6px 10px}
+#phase{margin-left:auto;font-size:14px;color:var(--sub)}
+.trace{background:#fdfdf8;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.trace .bar{padding-bottom:9px}
+.scope{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+.tracks{display:grid;grid-template-rows:repeat(7,23px);font:600 11px/23px var(--mono)}
+#scope{display:block;width:100%;height:161px;overflow:visible;cursor:crosshair;touch-action:pan-y}
+#cursor{stroke:var(--rust);stroke-width:1.8;vector-effect:non-scaling-stroke}
+#sample{font:12px/1.4 var(--mono);color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.stat{font-size:13px;color:var(--sub)}
+.stat b{display:block;font:600 21px/1.2 var(--mono);color:var(--ink);margin:0 0 4px}
+details{border-top:1px solid var(--line);margin:22px 0 12px;padding-top:13px}
+summary{cursor:pointer;font-weight:650}
+details p,footer{font-size:14px;color:var(--sub);max-width:80ch;margin:9px 0}
+code{font:13px/1.4 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}
+footer{margin-top:20px}
+@media(max-width:620px){
+main{padding:16px 12px 32px}
+section{margin-top:17px}
+header small{font-size:10px}
+.headline{gap:6px}
+.headline label,select{width:100%}
+#note{min-height:0;font-size:14px}
+.board{padding:14px 10px;border-radius:11px}
+.board .bar{gap:4px}
+.panel{grid-template-columns:20% repeat(8,minmax(0,1fr));margin:12px 0;gap:3px}
+.pips{width:73%;gap:3px}
+.cell{border-radius:5px;padding:6px 0 3px}
+.badge{font-size:10px}
+.badge strong{font-size:clamp(14px,4.3vw,23px)}
+#time{min-width:80px;font-size:11px}
+.ctrl{gap:7px}
+.ctrl button{min-width:auto;padding:7px 10px;font-size:14px}
+#phase{width:100%;margin-left:0}
+#explain{font-size:13px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+.trace{padding:13px 10px}
+.scope{grid-template-columns:67px minmax(0,1fr)}
+.tracks{font-size:10px}
+}
+</style>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></span>DotDuet</div><small>Webnomous &nbsp; / &nbsp; Dabao BIO</small></header>
+<section aria-labelledby="topic">
+<div class="headline"><div><div class="label">Captured simulation &nbsp; / &nbsp; Baochip-1x</div><h1 id="topic">One changed digit</h1></div>
+<label><span class="label">Try a trace</span><select id="case"></select></label></div>
+<p id="note"></p>
+<div class="board">
+<div class="bar"><h2>Two-row panel</h2><span id="status"></span></div>
+<div id="display"></div>
+<p id="explain" aria-live="polite"></p>
+</div>
+<div class="ctrl"><button id="play" class="primary">Replay</button><input id="seek" aria-label="Simulation cycle" type="range" min="0" max="100" value="100"><output id="time" for="seek"></output></div>
+<nav aria-label="Move through the trace">
+<button id="home">Reset</button><button id="prev">Previous latch</button><button id="next">Next latch</button><button id="end">End</button><span id="phase"></span>
+</nav>
+</section>
+<section class="trace" aria-labelledby="logic">
+<div class="bar"><h2 id="logic">GPIO signal trace</h2><span id="sample"></span></div>
+<div class="scope">
+<div class="tracks"><span>0 &nbsp;Row A</span><span>1 &nbsp;Row B</span><span>2 &nbsp;Clock</span><span>3 &nbsp;Latch</span><span>4 &nbsp;Change</span><span>5 &nbsp;Reject</span><span>6 &nbsp;Pending</span></div>
+<svg id="scope" viewBox="0 0 960 161" preserveAspectRatio="none" role="img" aria-label="Pin activity through time. Use the cycle slider or latch buttons to inspect the recorded display."></svg>
+</div>
+<div class="stats" id="stats"></div>
+</section>
+<details><summary>What the display is reading</summary>
+<p>Each host word carries an eight-bit tag, a side and five decimal digits. BIO 0 accepts matched pairs. BIO 1 and 2 convert them to Braille. BIO 3 drives the change rail and clocks the rows into the panel. A latch pulse makes both rows visible at once.</p>
+<p><b>Input words, in order</b><br><code id="words"></code></p>
+<p>A blank cell comes first. The numeric sign is shown as #. Both readings include three whole digits and two fractional digits. The change rail is separate from the Braille text. Each marked cell indicates one changed digit, regardless of how many dots changed.</p>
+<p>These are captured GPIO transitions from the unmodified Baochip BIO simulator. The display and labels interpret the trace. No physical panel was tested. Playback is slowed down. Times count monitored fclk cycles, excluding host bus setup.</p>
+<p><b>Reproduce with a local BIO-sim build</b><br><code>python3 dotduet.py run 131.75 431.75</code></p>
+</details>
+<footer>DotDuet · Webnomous, LLC · <a href="https://github.com/webnomous/dotduet">Source and reproduction steps</a> · <a href="https://github.com/baochip/bio-sim">Baochip BIO-sim</a></footer>
+</main>
+<script>
+'use strict';
+const data=/*TRACES*/[];
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+let trace,total,frame=-2,position=0,raf=0,base,started,oldBus=-1;
+const elem=(tag,cls,text)=>{let node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
+function svg(tag,attrs){
+  let el=document.createElementNS(ns,tag);
+  Object.entries(attrs).forEach(([key,val])=>el.setAttribute(key,val));$('scope').append(el);
+}
+function drawScope(){
+  $('scope').replaceChildren();
+  for(let i=0;i<=12;i++)svg('path',{d:'M'+i*80+' 0v161',stroke:'#e0e6de'});
+  for(let bit=0;bit<7;bit++){
+    let low=23*bit+18,v=0,path='M0 '+low;
+    for(let [t,b] of trace.edges){
+      let bitVal=(b>>bit)&1;
+      if(bitVal!==v){path+=' H'+(t*960/total).toFixed(2)+' V'+(low-13*bitVal);v=bitVal}
+    }
+    svg('path',{d:path+' H960',fill:'none',stroke:[0,1,2,6].includes(bit)?'#14635c':'#a9481b','stroke-width':1.5,'vector-effect':'non-scaling-stroke'});
+  }
+  svg('path',{id:'cursor',d:'M0 0v161'});
+}
+function display(n){
+  const f=trace.frames[n],area=$('display');area.replaceChildren();
+  const tags=['Reference','Candidate','Changed'];
+  const changed=[];
+  for(let r=0;r<3;r++){
+    let grid=elem('div','panel'),badge=elem('div','badge',tags[r]);
+    let num=f?(r===0?f.a:f.b):'···.··';
+    if(r<2)badge.append(elem('strong','',num));
+    grid.append(badge);
+    const chars=[' ','#',...num];
+    for(let i=0;i<8;i++){
+      let different=f&&f.rows[2][i]===63;
+      let d=elem('div',r===2?'rail'+(different?' active':''):'cell'+(different?' different':''));
+      d.setAttribute('aria-hidden','true');
+      if(r===2){if(different)changed.push(i)}
+      else {
+        const dots=elem('div','pips');
+        for(let j=0;j<6;j++)dots.append(elem('i',f&&(f.rows[r][i]>>j&1)?'on':''));
+        d.append(dots,elem('span','',f?chars[i]:'\u00a0'));
+      }
+      grid.append(d);
+    }
+    area.append(grid);
+  }
+  const info=$('explain');
+  if(!f){info.textContent='No latch received yet. The panel is blank.';return}
+  let places=['','','hundreds','tens','ones','','tenths','hundredths'];
+  info.replaceChildren(elem('strong','',f.a+' → '+f.b+'  '));
+  info.append(document.createTextNode(changed.length?'Changed '+changed.map(i=>places[i]+' ('+f.a[i-2]+' to '+f.b[i-2]+')').join(', ')+'.':'All five digits match.'));
+}
+function seek(t){
+  position=Math.max(0,Math.min(total,Math.round(t)));
+  let n=-1, count=0, pins=0;
+  for(let f of trace.frames){if(f.latch<=position)n++;else{count=f.clocks.filter(t=>t<=position).length;break}}
+  for(let [t,v] of trace.edges){if(t>position)break;pins=v}
+  if(frame!==n){display(n);frame=n}
+  $('seek').value=position;
+  $('time').textContent=position.toLocaleString('en-US')+' cyc';
+  $('seek').setAttribute('aria-valuetext',position+' cycles, '+(n+1)+' frames latched');
+  $('cursor').setAttribute('transform','translate('+(position*960/total).toFixed(2)+' 0)');
+  $('prev').disabled=!trace.frames.some(f=>f.latch<position);
+  $('next').disabled=!trace.frames.some(f=>f.latch>position);
+  $('status').textContent=(pins&32?'Rejected input':pins&64?'Waiting for partner':pins&8?'Latching rows':count?'Shifting data':n>=0?'Pair latched':'Awaiting first pair')+' · '+(n+1)+' / '+trace.frames.length;
+  $('status').classList.toggle('warn',Boolean(pins&96));
+  $('phase').textContent=count?'Next frame · '+count+' / 48 bits':n<0?'No visible pair':('Last latch at '+trace.frames[n].latch.toLocaleString('en-US')+' cycles');
+  $('sample').textContent='Pins 6–0  '+pins.toString(2).padStart(7,'0');
+  $('play').textContent=raf?'Pause':position===total?'Replay':'Play';
+}
+function stop(){cancelAnimationFrame(raf);raf=0}
+function choose(i){
+  stop();trace=data[i];frame=-2;
+  $('topic').textContent=trace.title;$('note').textContent=trace.note;
+  $('words').textContent=trace.words.map(w=>'0x'+w).join('  ');
+  total=Math.max(1600,trace.edges[trace.edges.length-1][0]+620);
+  $('seek').max=total;
+  $('stats').replaceChildren();
+  const clocks=trace.frames.flatMap(f=>f.clocks),diff=trace.frames.flatMap(f=>f.clocks.slice(1).map((t,i)=>t-f.clocks[i]));
+  const period=diff.length&&Math.min(...diff)===Math.max(...diff)?diff[0]:'—';
+  for(let [v,n] of [[trace.frames.length,'latches'],[clocks.length,'rising edges'],[period,'cycles per bit'],[trace.rejects.length,'reject edges']]){
+    let d=elem('div','stat');d.append(elem('b','',v),document.createTextNode(n));$('stats').append(d);
+  }
+  drawScope();seek(total);
+}
+data.forEach((t,i)=>$('case').add(new Option(t.title,i)));
+$('case').onchange=e=>choose(+e.target.value);
+$('seek').oninput=e=>{stop();seek(+e.target.value)};
+$('scope').onclick=e=>{stop();let box=$('scope').getBoundingClientRect();seek((e.clientX-box.left)/box.width*total)};
+$('home').onclick=()=>{stop();seek(0)};
+$('end').onclick=()=>{stop();seek(total)};
+$('prev').onclick=()=>{stop();seek(trace.frames.filter(f=>f.latch<position).pop()?.latch||0)};
+$('next').onclick=()=>{stop();seek(trace.frames.find(f=>f.latch>position)?.latch||total)};
+function animate(now){
+  if(!started)started=now;
+  let next=base+(now-started)*total/Math.max(2600,trace.frames.length*4300);
+  if(next>=total){stop();seek(total);return}
+  seek(next);raf=requestAnimationFrame(animate);
+}
+$('play').onclick=()=>{
+  if(raf){stop();seek(position);return}
+  base=position===total?0:position;started=0;raf=requestAnimationFrame(animate);
+};
+choose(0);
+</script>
+</html>
